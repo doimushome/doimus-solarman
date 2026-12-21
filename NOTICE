@@ -1,0 +1,16 @@
+Doimus Solarman — NOTICE
+
+Starter references (both MIT licensed):
+
+    pysolarmanv5 — https://github.com/jmccrohan/pysolarmanv5
+    ha-solarman — https://github.com/davidrapan/ha-solarman
+
+    pysolarmanv5: Referred to pysolarmanv5 for the Solarman V5 frame layout and extended for Doimus with a standalone V5 client, inverter profiles and a production-role meter. No upstream code included.
+
+    ha-solarman: Referred to ha-solarman for inverter register profiles and extended for Doimus with a plain-language Solar intelligence card and house-load/battery/grid details. No upstream code included.
+
+The implementation was written independently for the Doimus plugin SDK: no
+upstream source code, assets or configuration files were copied or adapted.
+
+This repository is licensed under the MIT License (see LICENSE.md), aligned
+with the upstream MIT licences.

@@ -1,0 +1,54 @@
+{
+  "schema": {
+    "type": "object",
+    "properties": {
+      "host": {
+        "type": "string",
+        "title": "Inverter IP address",
+        "description": "LAN address of the Solarman WiFi stick logger (port 8899 is used automatically)."
+      },
+      "serial": {
+        "type": "integer",
+        "title": "Logger serial number",
+        "minimum": 1,
+        "maximum": 4294967295,
+        "description": "Serial number printed on the Solarman stick logger."
+      },
+      "profile": {
+        "type": "string",
+        "title": "Inverter profile",
+        "default": "deye_hybrid",
+        "oneOf": [
+          { "title": "Deye Hybrid", "enum": ["deye_hybrid"] },
+          { "title": "Solis Hybrid", "enum": ["solis_hybrid"] }
+        ],
+        "description": "Register map used to read production, battery, grid and house load."
+      },
+      "poll_seconds": {
+        "type": "integer",
+        "title": "Poll interval (seconds)",
+        "default": 60,
+        "minimum": 10,
+        "maximum": 3600,
+        "advanced": true
+      },
+      "slave_id": {
+        "type": "integer",
+        "title": "Modbus slave ID",
+        "default": 1,
+        "minimum": 1,
+        "maximum": 247,
+        "advanced": true
+      },
+      "port": {
+        "type": "integer",
+        "title": "Logger port",
+        "default": 8899,
+        "minimum": 1,
+        "maximum": 65535,
+        "advanced": true
+      }
+    },
+    "required": ["host", "serial"]
+  }
+}
