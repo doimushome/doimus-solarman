@@ -360,18 +360,6 @@ async function readProfile(cfg) {
 
 // ── Plugin state + publishing ─────────────────────────────────────────────
 
-function batteryState(reading) {
-  if (reading.battery_power_w > 50) return "charging";
-  if (reading.battery_power_w < -50) return "discharging";
-  return "idle";
-}
-
-function gridState(reading) {
-  if (reading.grid_power_w > 50) return "importing";
-  if (reading.grid_power_w < -50) return "exporting";
-  return "idle";
-}
-
 function statusText(current, reading, error) {
   if (!current.configured) return "Setup required — enter the inverter IP and logger serial";
   if (!current.enabled) return "Paused — solar monitoring is off";
@@ -383,18 +371,16 @@ function statusText(current, reading, error) {
 }
 
 function detailsFor(reading) {
-  const battery = batteryState(reading);
-  const grid = gridState(reading);
   const batteryLine =
-    battery === "charging"
+    reading.battery_power_w > 50
       ? `charging ${formatW(reading.battery_power_w)}`
-      : battery === "discharging"
+      : reading.battery_power_w < -50
         ? `discharging ${formatW(reading.battery_power_w)}`
         : "idle";
   const gridLine =
-    grid === "importing"
+    reading.grid_power_w > 50
       ? `${formatW(reading.grid_power_w)} import`
-      : grid === "exporting"
+      : reading.grid_power_w < -50
         ? `${formatW(reading.grid_power_w)} export`
         : "idle";
   const lines = [
@@ -455,10 +441,6 @@ function statusDevice(patch, subtitle) {
   };
 }
 
-function meterIdFor(serial) {
-  return `solarman-${serial}`;
-}
-
 function meterDevice(serial, reading) {
   const statePatch = {
     power: round(reading.pv_power_w, 0),
@@ -480,7 +462,7 @@ function meterDevice(serial, reading) {
     updated_at: reading.last_update,
   };
   return {
-    id: meterIdFor(serial),
+    id: `solarman-${serial}`,
     name: "Solar production",
     type: "meter",
     capabilities: Object.keys(statePatch),
@@ -650,8 +632,6 @@ module.exports = {
     buildV5Request,
     decodeV5Frame,
     parseModbusRegisters,
-    readRegisters,
     readProfile,
-    PROFILES,
   },
 };
