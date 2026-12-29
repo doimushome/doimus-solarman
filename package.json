@@ -1,6 +1,6 @@
 {
   "name": "doimus-solarman",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Local Solarman stick-logger solar telemetry (PV, battery, grid, load) for Doimus",
   "license": "MIT",
   "main": "index.js",
